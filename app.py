@@ -30,9 +30,7 @@ except ImportError:
 from db import get_connection, init_db
 
 BASE_DIR = Path(__file__).resolve().parent
-MODELS_DIR = BASE_DIR / "static" / "models"
 PRODUCTS_IMG_DIR = BASE_DIR / "static" / "uploads" / "products"
-MODELS_DIR.mkdir(parents=True, exist_ok=True)
 PRODUCTS_IMG_DIR.mkdir(parents=True, exist_ok=True)
 
 app = Flask(__name__)
@@ -403,13 +401,9 @@ def api_dashboard():
         {"id": "balanced", "title": "Full Anatomy", "desc": "Latih semua 6 otot", "unlocked": all(v > 0 for v in muscle_distribution.values()), "icon": "shield-check"},
     ]
 
-    custom_glb = MODELS_DIR / f"user_{uid}.glb"
-    default_glb = MODELS_DIR / "athlete.glb"
-    glb_url = f"/static/models/user_{uid}.glb?v={int(custom_glb.stat().st_mtime)}" if custom_glb.exists() else (f"/static/models/athlete.glb?v={int(default_glb.stat().st_mtime)}" if default_glb.exists() else None)
-
     conn.close()
     return jsonify({
-        "profile": profile, "daily": daily, "glb_url": glb_url,
+        "profile": profile, "daily": daily,
         "notifications": notif_rows, "unread_count": unread_count,
         "summary": {"today_burned": today_burned, "today_volume": round(today_volume, 1), "today_sets": today_sets, "streak": streak, "lifetime_volume": lifetime_volume, "total_sessions": len(all_dates)},
         "charts": {"labels": labels, "calories": cal_series, "volume": vol_series, "muscle_distribution": muscle_distribution},
@@ -923,25 +917,6 @@ def api_dev_chat(target_uid):
 
 
 # ===================== MODEL 3D .GLB & EXPORT EXCEL =====================
-
-@app.route("/api/models/upload", methods=["POST"])
-@login_required
-def upload_glb_model():
-    uid = session["user_id"]
-    if "model" not in request.files:
-        return jsonify({"error": "File tidak ditemukan."}), 400
-    f = request.files["model"]
-    if not f.filename or not f.filename.lower().endswith(".glb"):
-        return jsonify({"error": "Format wajib .glb (binary glTF)."}), 400
-    dest = MODELS_DIR / f"user_{uid}.glb"
-    f.save(dest)
-    conn = get_connection()
-    push_notification(conn, uid, "Model 3D .GLB Diperbarui", "Model 3D realistis berhasil dimuat ke Anatomy Lab.", "box", "toska")
-    conn.commit()
-    conn.close()
-    return jsonify({"status": "ok", "glb_url": f"/static/models/user_{uid}.glb?v={int(dest.stat().st_mtime)}"})
-
-
 @app.route("/api/export/excel", methods=["GET"])
 @login_required
 def export_excel():
