@@ -32,7 +32,6 @@
       tab: 'lab', selector: '#three-container', icon: 'box',
       title: '1. 3D Interactive Muscle Lab',
       desc: 'Coba geser layar untuk memutar tubuh 3D 360° dan klik ototnya langsung! Warna Toska berarti otot siap dilatih, Amber masa pemulihan, dan Merah butuh istirahat.',
-      tip: 'Klik tombol Squat / Press / Curl di atas kanvas untuk melihat animasi gerakan 3D, atau unggah file .GLB milikmu!'
     },
     {
       tab: 'lab', selector: '#tab-lab .xl\\:col-span-5 > div:first-child', icon: 'sparkles',
@@ -481,6 +480,10 @@
     else if (storeSort === 'expensive') items.sort((a, b) => b.price - a.price);
     else if (storeSort === 'rating') items.sort((a, b) => (b.rating || 0) - (a.rating || 0));
     else items.sort((a, b) => (b.sold_count || 0) - (a.sold_count || 0));
+
+    document.getElementById('store-cat-filters').innerHTML = cats.map(c => `
+      <button type="button" data-store-cat="${esc(c)}" onclick="window.setStoreFilter('${esc(c)}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${storeFilter === c ? 'btn-gradient text-white shadow' : 'surface-inner text-slate-600 dark:text-slate-300 hover:border-toska'}">${esc(c)}</button>
+    `).join('');
 
     document.getElementById('store-product-grid').innerHTML = items.length ? items.map(p => {
       const discPct = p.original_price > p.price ? Math.round((1 - p.price / p.original_price) * 100) : 0;
