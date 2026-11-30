@@ -35,7 +35,6 @@
   </script>
 
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
 
@@ -284,19 +283,11 @@
                 <span class="w-2.5 h-2.5 rounded-full bg-toska animate-pulse"></span>
                 3D Interactive Anatomy & Motion Lab
               </h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Putar 360°, cubit/scroll zoom, klik otot pada model, atau upload .GLB.</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Geser kursor ke menu untuk pindah tampilan • Putar 360° & klik otot pada model.</p>
             </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <div class="flex p-1 rounded-xl surface-inner">
-                <button type="button" onclick="switch3DMode('procedural')" id="mode-proc-btn" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-toska text-white">Heatmap 3D</button>
-                <button type="button" onclick="switch3DMode('glb')" id="mode-glb-btn" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 dark:text-slate-300">Realistis .GLB</button>
-              </div>
-              <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-ocean/15 text-sky-700 dark:text-sky-300 border border-ocean/30 text-[11px] font-bold flex items-center gap-1.5">
-                <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-                <span>Upload .GLB</span>
-                <input type="file" id="glb-upload-input" accept=".glb" class="hidden" onchange="handleGlbUpload(event)" />
-              </label>
-            </div>
+            <button type="button" id="hover-nav-badge" onclick="toggleHoverNav()" class="px-3 py-1.5 rounded-xl bg-toska/15 text-teal-700 dark:text-toskaBright border border-toska/30 text-[11px] font-bold hover:bg-toska hover:text-white transition">
+              Hover Menu: ON
+            </button>
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -306,14 +297,10 @@
               <button type="button" onclick="set3DAnim('press')" class="anim-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold surface-inner" data-anim="press">Press</button>
               <button type="button" onclick="set3DAnim('curl')" class="anim-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold surface-inner" data-anim="curl">Curl</button>
             </div>
-            <div id="glb-anim-controls" class="hidden flex items-center gap-2">
-              <span class="text-[11px] text-slate-400">Animasi .GLB:</span>
-              <select id="glb-clip-select" onchange="playGlbClip(this.value)" class="field-input px-2.5 py-1 rounded-lg text-xs"></select>
-            </div>
             <div class="flex items-center gap-1">
-              <button type="button" onclick="setCameraView('front')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold surface-inner hover:border-toska">Depan</button>
-              <button type="button" onclick="setCameraView('back')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold surface-inner hover:border-toska">Belakang</button>
-              <button type="button" onclick="setCameraView('side')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold surface-inner hover:border-toska">Samping</button>
+              <button type="button" data-cam-view="front" onclick="setCameraView('front')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold surface-inner hover:border-toska">Depan</button>
+              <button type="button" data-cam-view="back" onclick="setCameraView('back')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold surface-inner hover:border-toska">Belakang</button>
+              <button type="button" data-cam-view="side" onclick="setCameraView('side')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold surface-inner hover:border-toska">Samping</button>
             </div>
           </div>
 
@@ -330,12 +317,6 @@
             <div id="muscle-hud-badge" class="absolute bottom-3 left-3 z-10 px-3 py-1.5 rounded-xl bg-[#041017]/85 backdrop-blur-md border border-toskaBright/40 text-white pointer-events-none flex items-center gap-2 max-w-[56%] shadow-lg">
               <span id="muscle-hud-dot" class="w-2 h-2 rounded-full bg-toskaBright animate-pulse shrink-0"></span>
               <span id="muscle-hud-text" class="text-[11px] font-bold truncate">Chest • Fresh</span>
-            </div>
-
-            <div id="glb-empty-banner" class="hidden absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#041017]/80 text-center p-6">
-              <i data-lucide="box" class="w-10 h-10 text-toskaBright mb-2"></i>
-              <p class="text-sm font-bold text-white">Belum Ada Model .GLB</p>
-              <p class="text-xs text-slate-400 max-w-xs mt-1">Klik <b>Upload .GLB</b> di atas atau taruh <code>athlete.glb</code> di <code>static/models/</code>.</p>
             </div>
 
             <button type="button" onclick="toggleAutoRotate()" id="rotate-btn" class="absolute bottom-3 right-3 z-10 px-2.5 py-1.5 sm:px-3 rounded-xl bg-[#041017]/85 text-[11px] sm:text-xs text-toskaBright border border-toska/35 hover:bg-toska hover:text-white font-semibold">
@@ -731,6 +712,7 @@
       document.getElementById('wl-date').value = todayISO;
       document.getElementById('header-date').textContent = new Date().toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
       try { initThreeJS(); } catch (e) { console.error(e); }
+      initHoverNavigation();
       renderProgram('ppl');
       calc1RM();
       calcPlates();
@@ -842,8 +824,6 @@
       renderCharts(appData.charts, appData.weight_logs);
       update3DFatigueColors();
       selectMuscle(selectedMuscle);
-
-      if (appData.glb_url && loadedGlbUrl !== appData.glb_url) loadGLBFromUrl(appData.glb_url, false);
     }
 
     function renderNotifications(list) {
@@ -1076,10 +1056,79 @@
       });
     }
 
-    // ================== THREE.JS 3D + MOBILE 9:16 + MICRO-INTERACTIONS ==================
-    let scene, camera, renderer, stageRoot, athleteGroup, glbGroup = null, holoRing = null, shockRing = null;
-    let glbMixer = null, glbClips = [], loadedGlbUrl = null;
-    let renderMode = 'procedural', autoRotate = true, currentAnim = 'idle', targetRotY = null;
+    // ================== HOVER-TO-SWITCH NAVIGATION (GESER KURSOR TANPA KLIK) ==================
+    let hoverNavEnabled = (localStorage.getItem('kinetix_hover_nav') ?? 'on') === 'on';
+    let hoverNavTimer = null;
+    let currentHoverBtn = null;
+
+    const HOVER_RULES = [
+      { sel: '.dock-item', delay: 140 },
+      { sel: '.prog-tab', delay: 100 },
+      { sel: '.muscle-pill', delay: 90 },
+      { sel: '.anim-btn', delay: 100 },
+      { sel: '[data-cam-view]', delay: 110 },
+      { sel: '[data-store-cat]', delay: 100 }
+    ];
+
+    function isHoverTargetAlreadyActive(btn) {
+      if (btn.classList.contains('dock-active')) return true;
+      if (btn.dataset.muscle && btn.dataset.muscle === selectedMuscle) return true;
+      if (btn.dataset.anim && btn.dataset.anim === currentAnim) return true;
+      if (btn.classList.contains('prog-tab') && btn.classList.contains('bg-toska')) return true;
+      if (btn.hasAttribute('data-store-cat') && btn.classList.contains('btn-gradient')) return true;
+      return false;
+    }
+
+    function initHoverNavigation() {
+      updateHoverNavBadge();
+
+      document.addEventListener('pointerover', (e) => {
+        if (!hoverNavEnabled || e.pointerType === 'touch' || window.__kinetixTourActive) return;
+        for (const rule of HOVER_RULES) {
+          const btn = e.target.closest(rule.sel);
+          if (!btn) continue;
+          if (btn === currentHoverBtn) return;
+          clearTimeout(hoverNavTimer);
+          currentHoverBtn = btn;
+          hoverNavTimer = setTimeout(() => {
+            if (!hoverNavEnabled || window.__kinetixTourActive) return;
+            if (isHoverTargetAlreadyActive(btn)) return;
+            btn.click();
+          }, rule.delay);
+          return;
+        }
+      });
+
+      document.addEventListener('pointerout', (e) => {
+        if (!currentHoverBtn) return;
+        if (!e.relatedTarget || !currentHoverBtn.contains(e.relatedTarget)) {
+          clearTimeout(hoverNavTimer);
+          currentHoverBtn = null;
+        }
+      });
+    }
+
+    function toggleHoverNav() {
+      hoverNavEnabled = !hoverNavEnabled;
+      localStorage.setItem('kinetix_hover_nav', hoverNavEnabled ? 'on' : 'off');
+      clearTimeout(hoverNavTimer);
+      currentHoverBtn = null;
+      updateHoverNavBadge();
+      showToast(hoverNavEnabled ? 'Geser kursor ke menu otomatis pindah (ON)' : 'Mode klik manual aktif (OFF)');
+    }
+
+    function updateHoverNavBadge() {
+      const el = document.getElementById('hover-nav-badge');
+      if (!el) return;
+      el.textContent = hoverNavEnabled ? 'Hover Menu: ON' : 'Hover Menu: OFF';
+      el.className = hoverNavEnabled
+        ? 'px-3 py-1.5 rounded-xl bg-toska/15 text-teal-700 dark:text-toskaBright border border-toska/30 text-[11px] font-bold hover:bg-toska hover:text-white transition'
+        : 'px-3 py-1.5 rounded-xl surface-inner text-slate-500 text-[11px] font-bold hover:border-toska transition';
+    }
+
+    // ================== THREE.JS 3D PROCEDURAL (TANPA .GLB) + MICRO-INTERACTIONS ==================
+    let scene, camera, renderer, stageRoot, athleteGroup, holoRing = null, shockRing = null;
+    let autoRotate = true, currentAnim = 'idle', targetRotY = null;
     let muscleMeshes = [], joints = {}, hoveredMuscle = null, clickImpact = 0, shockProgress = 1;
     const EMISSIVE_SELECTED = new THREE.Color(0x2DD4BF), EMISSIVE_HOVER = new THREE.Color(0x38BDF8), EMISSIVE_OFF = new THREE.Color(0x000000);
     const activePointers = new Map();
@@ -1147,13 +1196,17 @@
           camera.position.y = Math.max(0.25, Math.min(3.1, camera.position.y + dy * 0.01));
           camera.lookAt(0, 0.92, 0); prevMouse = { x: e.clientX, y: e.clientY }; return;
         }
-        if (renderMode === 'procedural' && e.pointerType !== 'touch') {
+        if (e.pointerType !== 'touch') {
           const hit = getRaycastMuscle(e);
-          if (hit !== hoveredMuscle) { hoveredMuscle = hit; dom.style.cursor = hit ? 'pointer' : 'grab'; updateMuscleHUD(hit || selectedMuscle, Boolean(hit && hit !== selectedMuscle)); }
+          if (hit !== hoveredMuscle) {
+            hoveredMuscle = hit;
+            dom.style.cursor = hit ? 'pointer' : 'grab';
+            updateMuscleHUD(hit || selectedMuscle, Boolean(hit && hit !== selectedMuscle));
+          }
         }
       });
       const endPointer = (e) => {
-        if (activePointers.size === 1 && isDragging && dragDist < 8 && renderMode === 'procedural') { const hit = getRaycastMuscle(e); if (hit) selectMuscle(hit); }
+        if (activePointers.size === 1 && isDragging && dragDist < 8) { const hit = getRaycastMuscle(e); if (hit) selectMuscle(hit); }
         activePointers.delete(e.pointerId);
         if (activePointers.size < 2) prevPinchDist = null;
         if (activePointers.size === 0) isDragging = false;
@@ -1215,41 +1268,6 @@
     }
 
     function setCameraView(v) { autoRotate = false; document.getElementById('rotate-btn').textContent = 'Rotate: OFF'; targetRotY = v === 'front' ? 0 : v === 'back' ? Math.PI : Math.PI / 2; }
-    async function handleGlbUpload(event) {
-      const file = event.target.files[0]; if (!file) return;
-      if (!file.name.toLowerCase().endsWith('.glb')) return showToast('Harap pilih file .glb');
-      showToast('Mengunggah model .GLB...');
-      const fd = new FormData(); fd.append('model', file);
-      const res = await fetch('/api/models/upload', { method: 'POST', credentials: 'same-origin', body: fd });
-      const data = await res.json();
-      if (!res.ok) return showToast(data.error || 'Gagal mengunggah.');
-      loadGLBFromUrl(data.glb_url, true);
-    }
-    function loadGLBFromUrl(url, switchImmediately = true) {
-      new THREE.GLTFLoader().load(url, (gltf) => {
-        if (glbGroup) stageRoot.remove(glbGroup);
-        glbGroup = gltf.scene; loadedGlbUrl = url;
-        const box = new THREE.Box3().setFromObject(glbGroup), size = box.getSize(new THREE.Vector3());
-        glbGroup.scale.setScalar(3.1 / (Math.max(size.x, size.y, size.z) || 1));
-        const boxS = new THREE.Box3().setFromObject(glbGroup), center = boxS.getCenter(new THREE.Vector3());
-        glbGroup.position.set(-center.x, -(boxS.min.y + 0.93), -center.z);
-        stageRoot.add(glbGroup);
-        glbClips = gltf.animations || [];
-        const sel = document.getElementById('glb-clip-select'); sel.innerHTML = '';
-        if (glbClips.length > 0) { glbMixer = new THREE.AnimationMixer(glbGroup); glbClips.forEach((clip, idx) => { const opt = document.createElement('option'); opt.value = idx; opt.textContent = clip.name || `Animasi ${idx + 1}`; sel.appendChild(opt); }); playGlbClip(0); } else glbMixer = null;
-        if (switchImmediately) { switch3DMode('glb'); showToast('Model 3D .GLB siap!'); } else glbGroup.visible = (renderMode === 'glb');
-      }, undefined, () => showToast('Gagal memuat file .GLB.'));
-    }
-    function playGlbClip(idx) { if (!glbMixer || !glbClips[idx]) return; glbMixer.stopAllAction(); glbMixer.clipAction(glbClips[idx]).play(); }
-    function switch3DMode(mode) {
-      renderMode = mode; const isGlb = mode === 'glb';
-      document.getElementById('mode-proc-btn').className = !isGlb ? 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-toska text-white' : 'px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 dark:text-slate-300';
-      document.getElementById('mode-glb-btn').className = isGlb ? 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-toska text-white' : 'px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 dark:text-slate-300';
-      athleteGroup.visible = !isGlb; if (glbGroup) glbGroup.visible = isGlb;
-      document.getElementById('proc-anim-controls').classList.toggle('hidden', isGlb);
-      document.getElementById('glb-anim-controls').classList.toggle('hidden', !(isGlb && glbClips.length > 0));
-      document.getElementById('glb-empty-banner').classList.toggle('hidden', !(isGlb && !glbGroup));
-    }
     function update3DFatigueColors() {
       if (!appData) return;
       muscleMeshes.forEach(mesh => { const f = appData.muscle_fatigue[mesh.userData.muscle] || 0; mesh.material.color.setHex(f >= 65 ? 0xF43F5E : f >= 30 ? 0xF59E0B : 0x14B8A6); });
@@ -1277,37 +1295,34 @@
       if (holoRing) holoRing.scale.setScalar(1 + Math.sin(elapsedTime * 2.5) * 0.025);
       if (shockRing && shockProgress < 1) { shockProgress = Math.min(1, shockProgress + dt * 2.2); const eo = 1 - Math.pow(1 - shockProgress, 3); shockRing.scale.setScalar(0.65 + eo * 1.25); shockRing.material.opacity = (1 - shockProgress) * 0.85; }
       else if (shockRing) shockRing.material.opacity = 0;
-      if (glbMixer && renderMode === 'glb') glbMixer.update(rawDelta);
 
-      if (renderMode === 'procedural') {
-        const t = elapsedTime, smooth = 1 - Math.exp(-12 * dt);
-        if (clickImpact > 0) clickImpact = Math.max(0, clickImpact - dt * 3.0);
-        const pulseWave = 0.52 + Math.sin(t * 5.2) * 0.24, bounceBoost = Math.sin(clickImpact * Math.PI) * 0.11;
-        muscleMeshes.forEach(mesh => {
-          const mTag = mesh.userData.muscle, isSel = mTag === selectedMuscle, isHov = mTag === hoveredMuscle;
-          const base = mesh.userData.baseScale || { x: 1, y: 1, z: 1 };
-          let targetScale = 1.0, targetIntensity = 0.0, targetColor = EMISSIVE_OFF;
-          if (isSel) { targetScale = 1.05 + bounceBoost + (isHov ? 0.03 : 0); targetIntensity = pulseWave + clickImpact * 0.55; targetColor = EMISSIVE_SELECTED; }
-          else if (isHov) { targetScale = 1.075; targetIntensity = 0.45; targetColor = EMISSIVE_HOVER; }
-          mesh.scale.x += (base.x * targetScale - mesh.scale.x) * smooth;
-          mesh.scale.y += (base.y * targetScale - mesh.scale.y) * smooth;
-          mesh.scale.z += (base.z * targetScale - mesh.scale.z) * smooth;
-          mesh.material.emissive.lerp(targetColor, smooth);
-          mesh.material.emissiveIntensity += (targetIntensity - mesh.material.emissiveIntensity) * smooth;
-        });
+      const t = elapsedTime, smooth = 1 - Math.exp(-12 * dt);
+      if (clickImpact > 0) clickImpact = Math.max(0, clickImpact - dt * 3.0);
+      const pulseWave = 0.52 + Math.sin(t * 5.2) * 0.24, bounceBoost = Math.sin(clickImpact * Math.PI) * 0.11;
+      muscleMeshes.forEach(mesh => {
+        const mTag = mesh.userData.muscle, isSel = mTag === selectedMuscle, isHov = mTag === hoveredMuscle;
+        const base = mesh.userData.baseScale || { x: 1, y: 1, z: 1 };
+        let targetScale = 1.0, targetIntensity = 0.0, targetColor = EMISSIVE_OFF;
+        if (isSel) { targetScale = 1.05 + bounceBoost + (isHov ? 0.03 : 0); targetIntensity = pulseWave + clickImpact * 0.55; targetColor = EMISSIVE_SELECTED; }
+        else if (isHov) { targetScale = 1.075; targetIntensity = 0.45; targetColor = EMISSIVE_HOVER; }
+        mesh.scale.x += (base.x * targetScale - mesh.scale.x) * smooth;
+        mesh.scale.y += (base.y * targetScale - mesh.scale.y) * smooth;
+        mesh.scale.z += (base.z * targetScale - mesh.scale.z) * smooth;
+        mesh.material.emissive.lerp(targetColor, smooth);
+        mesh.material.emissiveIntensity += (targetIntensity - mesh.material.emissiveIntensity) * smooth;
+      });
 
-        joints.hips.position.y = 0.65; joints.hips.rotation.x = 0;
-        ['left', 'right'].forEach(s => { joints[`shoulder_${s}`].rotation.set(0, 0, s === 'left' ? -0.12 : 0.12); joints[`elbow_${s}`].rotation.set(0, 0, 0); joints[`hip_${s}`].rotation.set(0, 0, 0); joints[`knee_${s}`].rotation.set(0, 0, 0); });
-        if (currentAnim === 'idle') joints.hips.position.y = 0.65 + Math.sin(t * 2.2) * 0.022;
-        else if (currentAnim === 'squat') {
-          const s = (Math.sin(t * 2.6) + 1) / 2; joints.hips.position.y = 0.65 - s * 0.36; joints.hips.rotation.x = s * 0.25;
-          ['left', 'right'].forEach(sd => { joints[`hip_${sd}`].rotation.x = -s * 1.05; joints[`knee_${sd}`].rotation.x = s * 1.45; joints[`shoulder_${sd}`].rotation.x = -s * 1.2; });
-        } else if (currentAnim === 'press') {
-          const p = (Math.sin(t * 3.0) + 1) / 2;
-          ['left', 'right'].forEach(sd => { const dir = sd === 'left' ? -1 : 1; joints[`shoulder_${sd}`].rotation.z = dir * (1.5 + p * 1.35); joints[`elbow_${sd}`].rotation.z = -dir * (1.4 - p * 1.2); });
-        } else if (currentAnim === 'curl') {
-          const c = (Math.sin(t * 3.2) + 1) / 2; ['left', 'right'].forEach(sd => { joints[`elbow_${sd}`].rotation.x = -c * 2.1; });
-        }
+      joints.hips.position.y = 0.65; joints.hips.rotation.x = 0;
+      ['left', 'right'].forEach(s => { joints[`shoulder_${s}`].rotation.set(0, 0, s === 'left' ? -0.12 : 0.12); joints[`elbow_${s}`].rotation.set(0, 0, 0); joints[`hip_${s}`].rotation.set(0, 0, 0); joints[`knee_${s}`].rotation.set(0, 0, 0); });
+      if (currentAnim === 'idle') joints.hips.position.y = 0.65 + Math.sin(t * 2.2) * 0.022;
+      else if (currentAnim === 'squat') {
+        const s = (Math.sin(t * 2.6) + 1) / 2; joints.hips.position.y = 0.65 - s * 0.36; joints.hips.rotation.x = s * 0.25;
+        ['left', 'right'].forEach(sd => { joints[`hip_${sd}`].rotation.x = -s * 1.05; joints[`knee_${sd}`].rotation.x = s * 1.45; joints[`shoulder_${sd}`].rotation.x = -s * 1.2; });
+      } else if (currentAnim === 'press') {
+        const p = (Math.sin(t * 3.0) + 1) / 2;
+        ['left', 'right'].forEach(sd => { const dir = sd === 'left' ? -1 : 1; joints[`shoulder_${sd}`].rotation.z = dir * (1.5 + p * 1.35); joints[`elbow_${sd}`].rotation.z = -dir * (1.4 - p * 1.2); });
+      } else if (currentAnim === 'curl') {
+        const c = (Math.sin(t * 3.2) + 1) / 2; ['left', 'right'].forEach(sd => { joints[`elbow_${sd}`].rotation.x = -c * 2.1; });
       }
       renderer.render(scene, camera);
     }
