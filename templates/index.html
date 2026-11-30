@@ -41,8 +41,8 @@
 
   <style>
     :root {
-      --glass-bg: rgba(255, 255, 255, 0.90);
-      --glass-border: rgba(13, 148, 136, 0.13);
+      --glass-bg: rgba(255, 255, 255, 0.92);
+      --glass-border: rgba(13, 148, 136, 0.14);
       --glass-shadow: 0 14px 34px -16px rgba(15, 41, 51, 0.13);
       --inner-bg: #F0FDFA;
       --inner-border: rgba(13, 148, 136, 0.14);
@@ -52,23 +52,20 @@
       --bg-mesh: linear-gradient(155deg, #F0FDFA 0%, #ECFEFF 50%, #F0F9FF 100%);
     }
     html.dark {
-      --glass-bg: rgba(11, 31, 42, 0.78);
-      --glass-border: rgba(45, 212, 191, 0.14);
+      --glass-bg: rgba(11, 31, 42, 0.84);
+      --glass-border: rgba(45, 212, 191, 0.16);
       --glass-shadow: 0 20px 44px -20px rgba(0, 0, 0, 0.76);
-      --inner-bg: rgba(6, 19, 26, 0.72);
-      --inner-border: rgba(45, 212, 191, 0.10);
-      --input-bg: rgba(5, 16, 22, 0.82);
-      --input-border: rgba(45, 212, 191, 0.22);
+      --inner-bg: rgba(6, 19, 26, 0.78);
+      --inner-border: rgba(45, 212, 191, 0.12);
+      --input-bg: rgba(5, 16, 22, 0.88);
+      --input-border: rgba(45, 212, 191, 0.24);
       --input-text: #F0FDFA;
       --bg-mesh: radial-gradient(circle at 12% 10%, rgba(20,184,166,0.16), transparent 42%),
                  radial-gradient(circle at 90% 90%, rgba(2,132,199,0.16), transparent 45%),
                  #06131A;
     }
 
-    body {
-      font-family: 'Poppins', sans-serif;
-      background: var(--bg-mesh);
-    }
+    body { font-family: 'Poppins', sans-serif; background: var(--bg-mesh); }
     .glass {
       background: var(--glass-bg);
       backdrop-filter: blur(18px);
@@ -76,20 +73,9 @@
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
     }
-    .surface-inner {
-      background: var(--inner-bg);
-      border: 1px solid var(--inner-border);
-    }
-    .field-input {
-      background: var(--input-bg);
-      border: 1px solid var(--input-border);
-      color: var(--input-text);
-    }
-    .field-input:focus {
-      outline: none;
-      border-color: #14B8A6;
-      box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.20);
-    }
+    .surface-inner { background: var(--inner-bg); border: 1px solid var(--inner-border); }
+    .field-input { background: var(--input-bg); border: 1px solid var(--input-border); color: var(--input-text); }
+    .field-input:focus { outline: none; border-color: #14B8A6; box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.20); }
     .toska-text {
       background: linear-gradient(95deg, #0D9488 0%, #14B8A6 45%, #0284C7 100%);
       -webkit-background-clip: text;
@@ -104,20 +90,25 @@
       background: linear-gradient(135deg, #0D9488 0%, #14B8A6 48%, #0284C7 100%);
       transition: transform .18s ease, box-shadow .18s ease;
     }
-    .btn-gradient:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 26px rgba(20, 184, 166, 0.38);
+    .btn-gradient:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(20, 184, 166, 0.38); }
+
+    #three-container, #three-container canvas {
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
     }
 
     @keyframes headerSlideDown { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes dockSlideUp     { from { opacity: 0; transform: translate(-50%, 28px); } to { opacity: 1; transform: translate(-50%, 0); } }
-    @keyframes tabViewEnter    { from { opacity: 0; transform: translateY(20px) scale(0.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
-    @keyframes popIn           { from { opacity: 0; transform: translateY(-10px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes tabViewEnter    { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes popIn           { from { opacity: 0; transform: translateY(10px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes hudPop          { 0% { transform: scale(0.92); opacity: 0.6; } 60% { transform: scale(1.04); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
 
-    .anim-header { animation: headerSlideDown .55s cubic-bezier(.22,1,.36,1) forwards; }
-    .anim-dock   { animation: dockSlideUp .65s cubic-bezier(.22,1,.36,1) forwards; }
-    .tab-enter   { animation: tabViewEnter .45s cubic-bezier(.22,1,.36,1) forwards; }
-    .anim-pop    { animation: popIn .25s cubic-bezier(.22,1,.36,1) forwards; }
+    .anim-header { animation: headerSlideDown .5s cubic-bezier(.22,1,.36,1) forwards; }
+    .anim-dock   { animation: dockSlideUp .6s cubic-bezier(.22,1,.36,1) forwards; }
+    .tab-enter   { animation: tabViewEnter .38s cubic-bezier(.22,1,.36,1) forwards; }
+    .anim-pop    { animation: popIn .24s cubic-bezier(.22,1,.36,1) forwards; }
+    .hud-pop     { animation: hudPop .28s cubic-bezier(.22,1,.36,1); }
 
     .dock-item { transition: all .22s cubic-bezier(.22,1,.36,1); }
     .dock-active {
@@ -133,7 +124,6 @@
 </head>
 <body class="text-slate-800 dark:text-slate-100 min-h-screen overflow-x-hidden pb-28">
 
-  <!-- Ambient Glows -->
   <div class="fixed -top-36 left-1/4 w-[32rem] h-[32rem] bg-toska/14 rounded-full blur-3xl pointer-events-none -z-10"></div>
   <div class="fixed bottom-0 right-0 w-[28rem] h-[28rem] bg-ocean/14 rounded-full blur-3xl pointer-events-none -z-10"></div>
 
@@ -195,7 +185,7 @@
     </button>
   </aside>
 
-  <!-- TOP BAR: Kiri (☰ + Hai, nama user) | Kanan (Notifikasi) -->
+  <!-- TOP BAR -->
   <header class="sticky top-0 z-30 glass border-b anim-header">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
       <div class="flex items-center gap-3">
@@ -225,7 +215,7 @@
         <button type="button" onclick="toggleNotif()" class="relative px-3.5 py-2 rounded-xl surface-inner hover:border-toska flex items-center gap-2 text-xs font-semibold">
           <i data-lucide="bell" class="w-4 h-4 text-teal-600 dark:text-toskaBright"></i>
           <span class="hidden sm:inline">Notifikasi</span>
-          <span id="notif-dot" class="w-2.5 h-2.5 rounded-full bg-coral ring-2 ring-white dark:ring-abyss absolute -top-0.5 -right-0.5"></span>
+          <span id="notif-dot" class="hidden w-2.5 h-2.5 rounded-full bg-coral ring-2 ring-white dark:ring-abyss absolute -top-0.5 -right-0.5"></span>
         </button>
 
         <div id="notif-panel" class="hidden absolute right-0 top-12 w-80 max-w-[88vw] glass rounded-2xl p-4 z-40 anim-pop">
@@ -239,13 +229,11 @@
     </div>
   </header>
 
-  <!-- MAIN CONTENT -->
+  <!-- MAIN CONTENT: 5 SECTION SEJAJAR (+ TAB TOKO & DEV DARI kinetix_pro.js) -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
 
     <!-- ================= VIEW 1: 3D MUSCLE LAB ================= -->
     <section id="tab-lab" class="tab-panel tab-enter space-y-6">
-
-      <!-- KPI Cards -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="glass rounded-2xl p-4">
           <div class="flex items-center justify-between mb-2">
@@ -288,16 +276,15 @@
         </div>
       </div>
 
-      <!-- 3D Viewport + Muscle Inspector -->
       <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
-        <div class="xl:col-span-7 glass rounded-3xl p-5 flex flex-col">
+        <div class="xl:col-span-7 glass rounded-3xl p-4 sm:p-5 flex flex-col">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div>
-              <h3 class="font-bold text-lg flex items-center gap-2">
+              <h3 class="font-bold text-base sm:text-lg flex items-center gap-2">
                 <span class="w-2.5 h-2.5 rounded-full bg-toska animate-pulse"></span>
                 3D Interactive Anatomy & Motion Lab
               </h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Putar 360°, zoom, klik otot pada model, atau upload .GLB.</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Putar 360°, cubit/scroll zoom, klik otot pada model, atau upload .GLB.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <div class="flex p-1 rounded-xl surface-inner">
@@ -330,19 +317,29 @@
             </div>
           </div>
 
-          <div id="three-container" class="relative w-full h-[410px] rounded-2xl overflow-hidden bg-gradient-to-b from-[#071D28] via-[#05141C] to-[#030B10] border border-toska/30 cursor-grab active:cursor-grabbing">
-            <div class="absolute top-3 left-3 z-10 flex flex-wrap gap-1.5 pointer-events-none">
-              <span class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-teal-500/20 text-teal-300 border border-teal-400/35">● Fresh</span>
-              <span class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">● Recovery</span>
-              <span class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30">● Fatigued</span>
+          <div id="three-container" class="relative w-full h-[50svh] min-h-[300px] max-h-[390px] sm:h-[420px] sm:max-h-none lg:h-[440px] rounded-2xl overflow-hidden bg-gradient-to-b from-[#071D28] via-[#05141C] to-[#030B10] border border-toska/30 cursor-grab active:cursor-grabbing">
+            <div class="absolute top-2.5 left-2.5 right-2.5 z-10 flex items-center justify-between gap-2 pointer-events-none">
+              <div class="flex flex-wrap gap-1 sm:gap-1.5">
+                <span class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[9px] sm:text-[10px] font-semibold bg-teal-500/20 text-teal-300 border border-teal-400/35">● Fresh</span>
+                <span class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[9px] sm:text-[10px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">● Recovery</span>
+                <span class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[9px] sm:text-[10px] font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30">● Fatigued</span>
+              </div>
+              <span class="hidden sm:inline-block px-2 py-0.5 rounded-lg bg-[#041017]/70 text-[10px] text-slate-300 border border-white/10">Geser: Putar • Cubit/Scroll: Zoom</span>
             </div>
+
+            <div id="muscle-hud-badge" class="absolute bottom-3 left-3 z-10 px-3 py-1.5 rounded-xl bg-[#041017]/85 backdrop-blur-md border border-toskaBright/40 text-white pointer-events-none flex items-center gap-2 max-w-[56%] shadow-lg">
+              <span id="muscle-hud-dot" class="w-2 h-2 rounded-full bg-toskaBright animate-pulse shrink-0"></span>
+              <span id="muscle-hud-text" class="text-[11px] font-bold truncate">Chest • Fresh</span>
+            </div>
+
             <div id="glb-empty-banner" class="hidden absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#041017]/80 text-center p-6">
               <i data-lucide="box" class="w-10 h-10 text-toskaBright mb-2"></i>
               <p class="text-sm font-bold text-white">Belum Ada Model .GLB</p>
               <p class="text-xs text-slate-400 max-w-xs mt-1">Klik <b>Upload .GLB</b> di atas atau taruh <code>athlete.glb</code> di <code>static/models/</code>.</p>
             </div>
-            <button type="button" onclick="toggleAutoRotate()" id="rotate-btn" class="absolute bottom-3 right-3 z-10 px-3 py-1.5 rounded-xl bg-[#041017]/85 text-xs text-toskaBright border border-toska/35 hover:bg-toska hover:text-white font-semibold">
-              Auto-Rotate: ON
+
+            <button type="button" onclick="toggleAutoRotate()" id="rotate-btn" class="absolute bottom-3 right-3 z-10 px-2.5 py-1.5 sm:px-3 rounded-xl bg-[#041017]/85 text-[11px] sm:text-xs text-toskaBright border border-toska/35 hover:bg-toska hover:text-white font-semibold">
+              Rotate: ON
             </button>
           </div>
 
@@ -389,7 +386,6 @@
         </div>
       </div>
 
-      <!-- Heatmap 28 Hari & Badges -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-5 glass rounded-3xl p-5">
           <div class="flex items-center justify-between mb-3">
@@ -410,7 +406,6 @@
         </div>
       </div>
 
-      <!-- Charts -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-8 glass rounded-3xl p-5">
           <h3 class="font-bold text-base mb-4">Progres 7 Hari: Volume (kg) & Kalori</h3>
@@ -445,7 +440,7 @@
     <!-- ================= VIEW 3: WORKOUT LOGGER ================= -->
     <section id="tab-log" class="tab-panel hidden">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-5 glass rounded-3xl p-6">
+        <div class="lg:col-span-5 glass rounded-3xl p-5 sm:p-6">
           <h3 class="text-xl font-bold mb-1">Catat Sesi Latihan</h3>
           <p class="text-xs text-slate-500 dark:text-slate-400 mb-5">Otomatis memperbarui Heatmap 3D, PR, Streak & Excel.</p>
           <form id="workout-form" class="space-y-4">
@@ -479,15 +474,15 @@
           </form>
         </div>
 
-        <div class="lg:col-span-7 glass rounded-3xl p-6">
+        <div class="lg:col-span-7 glass rounded-3xl p-4 sm:p-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
             <div>
-              <h3 class="text-xl font-bold">Riwayat Latihan</h3>
+              <h3 class="text-lg sm:text-xl font-bold">Riwayat Latihan</h3>
               <span class="text-xs text-slate-500 dark:text-slate-400" id="history-count">0 entri</span>
             </div>
-            <div class="flex gap-2">
-              <input id="history-search" type="text" oninput="applyHistoryFilter()" placeholder="Cari latihan..." class="field-input px-3 py-1.5 rounded-xl text-xs w-36 sm:w-44" />
-              <select id="history-muscle-filter" onchange="applyHistoryFilter()" class="field-input px-2.5 py-1.5 rounded-xl text-xs">
+            <div class="grid grid-cols-12 sm:flex gap-2 w-full sm:w-auto">
+              <input id="history-search" type="text" oninput="applyHistoryFilter()" placeholder="Cari latihan..." class="col-span-7 field-input px-3 py-2 sm:py-1.5 rounded-xl text-xs sm:w-44" />
+              <select id="history-muscle-filter" onchange="applyHistoryFilter()" class="col-span-5 field-input px-2.5 py-2 sm:py-1.5 rounded-xl text-xs">
                 <option value="all">Semua Otot</option>
                 <option value="chest">Chest</option>
                 <option value="back">Back</option>
@@ -498,7 +493,10 @@
               </select>
             </div>
           </div>
-          <div class="overflow-x-auto max-h-[430px] overflow-y-auto">
+
+          <div id="workout-mobile-cards" class="sm:hidden space-y-2.5 max-h-[440px] overflow-y-auto pr-0.5"></div>
+
+          <div class="hidden sm:block overflow-x-auto max-h-[430px] overflow-y-auto">
             <table class="w-full text-left text-xs">
               <thead class="sticky top-0 glass">
                 <tr class="text-slate-500 dark:text-slate-400 border-b border-teal-500/20">
@@ -659,6 +657,7 @@
         </div>
       </div>
     </section>
+
   </main>
 
   <!-- FLOATING BOTTOM NAVBAR -->
@@ -681,13 +680,13 @@
   </nav>
 
   <!-- Floating Mini Timer -->
-  <button type="button" id="floating-timer" onclick="switchTab('tools')" class="hidden fixed bottom-24 right-5 z-40 btn-gradient text-white px-4 py-2.5 rounded-2xl shadow-2xl flex items-center gap-2 text-xs font-bold">
+  <button type="button" id="floating-timer" onclick="switchTab('tools')" class="hidden fixed bottom-40 right-5 z-40 btn-gradient text-white px-4 py-2.5 rounded-2xl shadow-2xl flex items-center gap-2 text-xs font-bold">
     <i data-lucide="timer" class="w-4 h-4 animate-pulse"></i>
     <span id="floating-timer-text">01:00</span>
   </button>
 
   <!-- Toast -->
-  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-2xl glass border-toska/40 text-xs font-semibold shadow-2xl -translate-y-12 opacity-0 transition-all duration-300 pointer-events-none"></div>
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[80] px-5 py-2.5 rounded-2xl glass border-toska/40 text-xs font-semibold shadow-2xl -translate-y-12 opacity-0 transition-all duration-300 pointer-events-none"></div>
 
   <script>
     let appData = null, activeTab = 'lab', selectedMuscle = 'chest';
@@ -731,7 +730,7 @@
       document.getElementById('w-date').value = todayISO;
       document.getElementById('wl-date').value = todayISO;
       document.getElementById('header-date').textContent = new Date().toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
-      initThreeJS();
+      try { initThreeJS(); } catch (e) { console.error(e); }
       renderProgram('ppl');
       calc1RM();
       calcPlates();
@@ -772,9 +771,10 @@
     }
 
     function switchTab(tab) {
+      const target = document.getElementById(`tab-${tab}`);
+      if (!target) return;
       activeTab = tab;
       document.querySelectorAll('.tab-panel').forEach(el => { el.classList.add('hidden'); el.classList.remove('tab-enter'); });
-      const target = document.getElementById(`tab-${tab}`);
       target.classList.remove('hidden');
       void target.offsetWidth;
       target.classList.add('tab-enter');
@@ -788,6 +788,7 @@
       updateFloatingTimer();
       window.scrollTo({ top: 0, behavior: 'smooth' });
       if (tab === 'lab' && renderer) resizeThree();
+      if (tab === 'metrics' && weightChart) weightChart.resize();
     }
 
     async function logout() {
@@ -846,16 +847,11 @@
     }
 
     function renderNotifications(list) {
-      const toneMap = { cyan: 'text-toska bg-toska/15', rose: 'text-rose-500 bg-rose-500/15', amber: 'text-coral bg-coral/15', emerald: 'text-emerald-500 bg-emerald-500/15' };
+      const toneMap = { toska: 'text-toska bg-toska/15', cyan: 'text-toska bg-toska/15', ocean: 'text-sky-500 bg-ocean/15', rose: 'text-rose-500 bg-rose-500/15', amber: 'text-coral bg-coral/15', emerald: 'text-emerald-500 bg-emerald-500/15' };
       document.getElementById('notif-list').innerHTML = list.map(n => `
         <div class="p-3 rounded-xl surface-inner flex items-start gap-3">
-          <div class="p-2 rounded-lg shrink-0 ${toneMap[n.tone] || toneMap.cyan}">
-            <i data-lucide="${n.icon}" class="w-4 h-4"></i>
-          </div>
-          <div>
-            <p class="text-xs font-bold">${n.title}</p>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${n.body}</p>
-          </div>
+          <div class="p-2 rounded-lg shrink-0 ${toneMap[n.tone] || toneMap.toska}"><i data-lucide="${n.icon || 'bell'}" class="w-4 h-4"></i></div>
+          <div><p class="text-xs font-bold">${n.title}</p><p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${n.body}</p></div>
         </div>
       `).join('');
       lucide.createIcons();
@@ -864,19 +860,14 @@
     function renderHeatmap28(items) {
       const colors = ['bg-slate-200 dark:bg-[#0B222E]', 'bg-teal-400/45', 'bg-toska/85', 'bg-ocean'];
       document.getElementById('heatmap-grid').innerHTML = items.map(it => `
-        <div title="${it.date}: ${it.sets} set (${it.volume} kg)"
-             class="h-7 rounded-lg ${colors[it.level]} flex items-center justify-center text-[10px] font-bold ${it.level >= 2 ? 'text-white' : 'text-slate-500 dark:text-slate-400'}">
-          ${it.date.slice(8)}
-        </div>
+        <div title="${it.date}: ${it.sets} set (${it.volume} kg)" class="h-7 rounded-lg ${colors[it.level]} flex items-center justify-center text-[10px] font-bold ${it.level >= 2 ? 'text-white' : 'text-slate-500 dark:text-slate-400'}">${it.date.slice(8)}</div>
       `).join('');
     }
 
     function renderBadges(badges) {
       document.getElementById('badges-grid').innerHTML = badges.map(b => `
         <div class="p-3 rounded-2xl text-center border ${b.unlocked ? 'bg-gradient-to-b from-toska/15 to-ocean/15 border-toska/40' : 'surface-inner opacity-50 grayscale'}">
-          <div class="w-9 h-9 mx-auto rounded-xl ${b.unlocked ? 'btn-gradient text-white' : 'bg-slate-300 dark:bg-slate-800 text-slate-500'} flex items-center justify-center mb-2">
-            <i data-lucide="${b.icon}" class="w-4 h-4"></i>
-          </div>
+          <div class="w-9 h-9 mx-auto rounded-xl ${b.unlocked ? 'btn-gradient text-white' : 'bg-slate-300 dark:bg-slate-800 text-slate-500'} flex items-center justify-center mb-2"><i data-lucide="${b.icon}" class="w-4 h-4"></i></div>
           <p class="text-[11px] font-bold leading-tight">${b.title}</p>
           <p class="text-[9px] text-slate-500 dark:text-slate-400 mt-0.5">${b.desc}</p>
         </div>
@@ -891,7 +882,6 @@
       const tdee = Math.round(bmr * p.activity_level);
       const targetCal = p.goal === 'cut' ? tdee - 400 : p.goal === 'bulk' ? tdee + 350 : tdee;
       const protein = Math.round(p.weight_kg * 2.0), fat = Math.round((targetCal * 0.25) / 9), carbs = Math.max(50, Math.round((targetCal - (protein * 4 + fat * 9)) / 4));
-
       document.getElementById('res-bmi').textContent = bmi.toFixed(1);
       document.getElementById('res-bmi-cat').textContent = cat;
       document.getElementById('res-tdee').textContent = tdee.toLocaleString('id-ID');
@@ -916,7 +906,8 @@
       const mf = document.getElementById('history-muscle-filter').value;
       const filtered = appData.workouts.filter(w => (mf === 'all' || w.muscle_group === mf) && (!q || w.exercise_name.toLowerCase().includes(q) || w.date.includes(q)));
       document.getElementById('history-count').textContent = `${filtered.length} dari ${appData.workouts.length} entri`;
-      document.getElementById('workout-table-body').innerHTML = filtered.map(w => `
+
+      document.getElementById('workout-table-body').innerHTML = filtered.length ? filtered.map(w => `
         <tr class="hover:bg-toska/5">
           <td class="py-3 text-slate-500">${w.date}</td>
           <td class="py-3 font-semibold">${w.exercise_name}</td>
@@ -925,7 +916,29 @@
           <td class="py-3 font-bold">${w.volume} kg</td>
           <td class="py-3 text-right"><button type="button" onclick="deleteWorkout(${w.id})" class="text-rose-500 hover:underline font-semibold">Hapus</button></td>
         </tr>
-      `).join('');
+      `).join('') : '<tr><td colspan="6" class="py-8 text-center text-slate-400">Tidak ada riwayat latihan ditemukan.</td></tr>';
+
+      const mobBox = document.getElementById('workout-mobile-cards');
+      if (mobBox) {
+        mobBox.innerHTML = filtered.length ? filtered.map(w => `
+          <div class="p-3.5 rounded-2xl surface-inner space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-xs font-extrabold leading-snug truncate">${w.exercise_name}</p>
+                <p class="text-[10px] text-slate-400 mt-0.5">${w.date}</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-lg bg-toska/15 text-teal-700 dark:text-toskaBright uppercase text-[10px] font-bold shrink-0">${w.muscle_group}</span>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-teal-500/10 text-[11px]">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-lg glass font-semibold">${w.sets}×${w.reps} @ ${w.weight_kg}kg</span>
+                <span class="font-extrabold toska-text">${w.volume} kg</span>
+              </div>
+              <button type="button" onclick="deleteWorkout(${w.id})" class="px-2.5 py-1 rounded-lg bg-rose-500/10 text-rose-500 font-bold">Hapus</button>
+            </div>
+          </div>
+        `).join('') : '<p class="text-xs text-center text-slate-400 py-8">Tidak ada riwayat latihan ditemukan.</p>';
+      }
     }
 
     function renderProgram(key) {
@@ -1038,7 +1051,6 @@
       loadDashboard();
     });
 
-    // Charts dengan palet Toska + Ocean + Coral
     function renderCharts(c, weightLogs) {
       const isDark = document.documentElement.classList.contains('dark');
       const txtColor = isDark ? '#94A3B8' : '#334155', gridColor = isDark ? 'rgba(45,212,191,0.12)' : 'rgba(13,148,136,0.10)';
@@ -1064,19 +1076,35 @@
       });
     }
 
-    // ================== THREE.JS 3D + GLB (Pencahayaan Toska & Ocean) ==================
-    let scene, camera, renderer, stageRoot, athleteGroup, glbGroup = null, holoRing = null;
+    // ================== THREE.JS 3D + MOBILE 9:16 + MICRO-INTERACTIONS ==================
+    let scene, camera, renderer, stageRoot, athleteGroup, glbGroup = null, holoRing = null, shockRing = null;
     let glbMixer = null, glbClips = [], loadedGlbUrl = null;
     let renderMode = 'procedural', autoRotate = true, currentAnim = 'idle', targetRotY = null;
-    let muscleMeshes = [], joints = {}, isDragging = false, prevMouse = { x: 0, y: 0 }, dragDist = 0;
+    let muscleMeshes = [], joints = {}, hoveredMuscle = null, clickImpact = 0, shockProgress = 1;
+    const EMISSIVE_SELECTED = new THREE.Color(0x2DD4BF), EMISSIVE_HOVER = new THREE.Color(0x38BDF8), EMISSIVE_OFF = new THREE.Color(0x000000);
+    const activePointers = new Map();
+    let isDragging = false, prevMouse = { x: 0, y: 0 }, dragDist = 0, prevPinchDist = null, defaultCamZ = 5.0;
     const raycaster = new THREE.Raycaster(), mouseVec = new THREE.Vector2(), clock = new THREE.Clock();
     let elapsedTime = 0;
+
+    function updateMuscleHUD(muscle, isHoverPreview = false) {
+      const textEl = document.getElementById('muscle-hud-text'), dotEl = document.getElementById('muscle-hud-dot'), badgeEl = document.getElementById('muscle-hud-badge');
+      if (!textEl || !muscle || !MUSCLE_INFO[muscle]) return;
+      const fatigue = appData ? (appData.muscle_fatigue[muscle] || 0) : 0;
+      const statusTxt = fatigue >= 65 ? 'Fatigued' : fatigue >= 30 ? 'Recovery' : 'Fresh';
+      const label = muscle.charAt(0).toUpperCase() + muscle.slice(1);
+      textEl.textContent = isHoverPreview ? `${label} (${fatigue}%) • Klik` : `${label} • ${statusTxt} (${fatigue}%)`;
+      dotEl.className = `w-2 h-2 rounded-full shrink-0 ${fatigue >= 65 ? 'bg-rose-500' : fatigue >= 30 ? 'bg-amber-400' : 'bg-toskaBright'} animate-pulse`;
+      if (!isHoverPreview && badgeEl) { badgeEl.classList.remove('hud-pop'); void badgeEl.offsetWidth; badgeEl.classList.add('hud-pop'); }
+    }
 
     function initThreeJS() {
       const container = document.getElementById('three-container');
       scene = new THREE.Scene();
-      camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.1, 100);
-      camera.position.set(0, 1.35, 5.0); camera.lookAt(0, 0.95, 0);
+      const aspect = Math.max(0.4, container.clientWidth / Math.max(1, container.clientHeight));
+      defaultCamZ = aspect < 0.85 ? 5.85 : 5.0;
+      camera = new THREE.PerspectiveCamera(aspect < 0.85 ? 46 : 42, aspect, 0.1, 100);
+      camera.position.set(0, 1.32, defaultCamZ); camera.lookAt(0, 0.92, 0);
 
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -1092,37 +1120,69 @@
       const grid = new THREE.GridHelper(6, 18, 0x14B8A6, 0x10303E); grid.position.y = -0.95; scene.add(grid);
       holoRing = new THREE.Mesh(new THREE.RingGeometry(1.12, 1.20, 64), new THREE.MeshBasicMaterial({ color: 0x2DD4BF, side: THREE.DoubleSide, transparent: true, opacity: 0.72 }));
       holoRing.rotation.x = -Math.PI / 2; holoRing.position.y = -0.93; scene.add(holoRing);
+      shockRing = new THREE.Mesh(new THREE.RingGeometry(0.95, 1.12, 64), new THREE.MeshBasicMaterial({ color: 0x38BDF8, side: THREE.DoubleSide, transparent: true, opacity: 0 }));
+      shockRing.rotation.x = -Math.PI / 2; shockRing.position.y = -0.91; scene.add(shockRing);
 
       stageRoot = new THREE.Group(); scene.add(stageRoot);
       buildSculptedAthlete();
 
       const dom = renderer.domElement;
-      dom.addEventListener('pointerdown', (e) => { isDragging = true; targetRotY = null; dragDist = 0; prevMouse = { x: e.clientX, y: e.clientY }; });
-      window.addEventListener('pointerup', (e) => { if (isDragging && dragDist < 6 && renderMode === 'procedural') handle3DClick(e); isDragging = false; });
-      window.addEventListener('pointermove', (e) => {
-        if (!isDragging) return;
-        const dx = e.clientX - prevMouse.x, dy = e.clientY - prevMouse.y;
-        dragDist += Math.abs(dx) + Math.abs(dy);
-        stageRoot.rotation.y += dx * 0.01;
-        camera.position.y = Math.max(0.25, Math.min(3.1, camera.position.y + dy * 0.01));
-        camera.lookAt(0, 0.95, 0);
-        prevMouse = { x: e.clientX, y: e.clientY };
+      dom.addEventListener('pointerdown', (e) => {
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (activePointers.size === 1) { isDragging = true; targetRotY = null; dragDist = 0; prevMouse = { x: e.clientX, y: e.clientY }; }
+        else if (activePointers.size === 2) { isDragging = false; const pts = Array.from(activePointers.values()); prevPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y); }
       });
-      dom.addEventListener('wheel', (e) => { e.preventDefault(); camera.position.z = Math.max(2.6, Math.min(7.8, camera.position.z + e.deltaY * 0.003)); }, { passive: false });
+      dom.addEventListener('pointermove', (e) => {
+        if (activePointers.has(e.pointerId)) activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (activePointers.size === 2) {
+          const pts = Array.from(activePointers.values());
+          const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          if (prevPinchDist !== null) camera.position.z = Math.max(2.8, Math.min(8.2, camera.position.z + (prevPinchDist - dist) * 0.014));
+          prevPinchDist = dist; return;
+        }
+        if (isDragging) {
+          const dx = e.clientX - prevMouse.x, dy = e.clientY - prevMouse.y;
+          dragDist += Math.abs(dx) + Math.abs(dy);
+          stageRoot.rotation.y += dx * 0.011;
+          camera.position.y = Math.max(0.25, Math.min(3.1, camera.position.y + dy * 0.01));
+          camera.lookAt(0, 0.92, 0); prevMouse = { x: e.clientX, y: e.clientY }; return;
+        }
+        if (renderMode === 'procedural' && e.pointerType !== 'touch') {
+          const hit = getRaycastMuscle(e);
+          if (hit !== hoveredMuscle) { hoveredMuscle = hit; dom.style.cursor = hit ? 'pointer' : 'grab'; updateMuscleHUD(hit || selectedMuscle, Boolean(hit && hit !== selectedMuscle)); }
+        }
+      });
+      const endPointer = (e) => {
+        if (activePointers.size === 1 && isDragging && dragDist < 8 && renderMode === 'procedural') { const hit = getRaycastMuscle(e); if (hit) selectMuscle(hit); }
+        activePointers.delete(e.pointerId);
+        if (activePointers.size < 2) prevPinchDist = null;
+        if (activePointers.size === 0) isDragging = false;
+      };
+      window.addEventListener('pointerup', endPointer);
+      window.addEventListener('pointercancel', endPointer);
+      dom.addEventListener('pointerleave', () => { if (hoveredMuscle) { hoveredMuscle = null; dom.style.cursor = 'grab'; updateMuscleHUD(selectedMuscle, false); } });
+      dom.addEventListener('wheel', (e) => { e.preventDefault(); camera.position.z = Math.max(2.8, Math.min(8.2, camera.position.z + e.deltaY * 0.003)); }, { passive: false });
       new ResizeObserver(resizeThree).observe(container);
       animate3D();
     }
 
+    function getRaycastMuscle(e) {
+      const rect = renderer.domElement.getBoundingClientRect(); if (!rect.width || !rect.height) return null;
+      mouseVec.x = ((e.clientX - rect.left) / rect.width) * 2 - 1; mouseVec.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(mouseVec, camera);
+      const hits = raycaster.intersectObjects(muscleMeshes);
+      return hits.length > 0 ? (hits[0].object.userData.muscle || null) : null;
+    }
+
     function createMusclePart(geo, muscleTag) {
-      const mat = new THREE.MeshStandardMaterial({ color: 0x14B8A6, roughness: 0.32, metalness: 0.48 });
-      const mesh = new THREE.Mesh(geo, mat); mesh.userData.muscle = muscleTag; muscleMeshes.push(mesh); return mesh;
+      const mat = new THREE.MeshStandardMaterial({ color: 0x14B8A6, roughness: 0.30, metalness: 0.45, emissive: new THREE.Color(0x000000), emissiveIntensity: 0 });
+      const mesh = new THREE.Mesh(geo, mat); mesh.userData.muscle = muscleTag; mesh.userData.baseScale = mesh.scale.clone(); muscleMeshes.push(mesh); return mesh;
     }
 
     function buildSculptedAthlete() {
       athleteGroup = new THREE.Group();
       const chassisMat = new THREE.MeshStandardMaterial({ color: 0x1E3A47, roughness: 0.45, metalness: 0.62 });
       const hips = new THREE.Group(); hips.position.y = 0.65; athleteGroup.add(hips); joints.hips = hips;
-
       hips.add(new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.24, 0.34), chassisMat));
       const torsoInner = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.25, 0.95, 16), chassisMat); torsoInner.position.y = 0.62; hips.add(torsoInner);
 
@@ -1143,7 +1203,6 @@
         const el = new THREE.Group(); el.position.y = -0.58; sh.add(el); joints[`elbow_${key}`] = el;
         const fa = createMusclePart(new THREE.CylinderGeometry(0.095, 0.07, 0.46, 16), 'arms'); fa.position.y = -0.23; el.add(fa);
       });
-
       [-1, 1].forEach(side => {
         const key = side === -1 ? 'left' : 'right';
         const hj = new THREE.Group(); hj.position.set(side * 0.22, 0.54, 0); athleteGroup.add(hj); joints[`hip_${key}`] = hj;
@@ -1155,8 +1214,7 @@
       stageRoot.add(athleteGroup);
     }
 
-    function setCameraView(v) { autoRotate = false; document.getElementById('rotate-btn').textContent = 'Auto-Rotate: OFF'; targetRotY = v === 'front' ? 0 : v === 'back' ? Math.PI : Math.PI / 2; }
-
+    function setCameraView(v) { autoRotate = false; document.getElementById('rotate-btn').textContent = 'Rotate: OFF'; targetRotY = v === 'front' ? 0 : v === 'back' ? Math.PI : Math.PI / 2; }
     async function handleGlbUpload(event) {
       const file = event.target.files[0]; if (!file) return;
       if (!file.name.toLowerCase().endsWith('.glb')) return showToast('Harap pilih file .glb');
@@ -1167,7 +1225,6 @@
       if (!res.ok) return showToast(data.error || 'Gagal mengunggah.');
       loadGLBFromUrl(data.glb_url, true);
     }
-
     function loadGLBFromUrl(url, switchImmediately = true) {
       new THREE.GLTFLoader().load(url, (gltf) => {
         if (glbGroup) stageRoot.remove(glbGroup);
@@ -1177,20 +1234,12 @@
         const boxS = new THREE.Box3().setFromObject(glbGroup), center = boxS.getCenter(new THREE.Vector3());
         glbGroup.position.set(-center.x, -(boxS.min.y + 0.93), -center.z);
         stageRoot.add(glbGroup);
-
         glbClips = gltf.animations || [];
         const sel = document.getElementById('glb-clip-select'); sel.innerHTML = '';
-        if (glbClips.length > 0) {
-          glbMixer = new THREE.AnimationMixer(glbGroup);
-          glbClips.forEach((clip, idx) => { const opt = document.createElement('option'); opt.value = idx; opt.textContent = clip.name || `Animasi ${idx + 1}`; sel.appendChild(opt); });
-          playGlbClip(0);
-        } else glbMixer = null;
-
-        if (switchImmediately) { switch3DMode('glb'); showToast('Model 3D .GLB siap!'); }
-        else glbGroup.visible = (renderMode === 'glb');
+        if (glbClips.length > 0) { glbMixer = new THREE.AnimationMixer(glbGroup); glbClips.forEach((clip, idx) => { const opt = document.createElement('option'); opt.value = idx; opt.textContent = clip.name || `Animasi ${idx + 1}`; sel.appendChild(opt); }); playGlbClip(0); } else glbMixer = null;
+        if (switchImmediately) { switch3DMode('glb'); showToast('Model 3D .GLB siap!'); } else glbGroup.visible = (renderMode === 'glb');
       }, undefined, () => showToast('Gagal memuat file .GLB.'));
     }
-
     function playGlbClip(idx) { if (!glbMixer || !glbClips[idx]) return; glbMixer.stopAllAction(); glbMixer.clipAction(glbClips[idx]).play(); }
     function switch3DMode(mode) {
       renderMode = mode; const isGlb = mode === 'glb';
@@ -1201,39 +1250,52 @@
       document.getElementById('glb-anim-controls').classList.toggle('hidden', !(isGlb && glbClips.length > 0));
       document.getElementById('glb-empty-banner').classList.toggle('hidden', !(isGlb && !glbGroup));
     }
-
     function update3DFatigueColors() {
       if (!appData) return;
       muscleMeshes.forEach(mesh => { const f = appData.muscle_fatigue[mesh.userData.muscle] || 0; mesh.material.color.setHex(f >= 65 ? 0xF43F5E : f >= 30 ? 0xF59E0B : 0x14B8A6); });
-      highlightSelected3DMuscle(selectedMuscle);
+      updateMuscleHUD(selectedMuscle, false);
     }
-    function highlightSelected3DMuscle(m) { muscleMeshes.forEach(mesh => { const a = mesh.userData.muscle === m; mesh.material.emissive.setHex(a ? 0x2DD4BF : 0x000000); mesh.material.emissiveIntensity = a ? 0.55 : 0; }); }
-    function handle3DClick(e) {
-      const rect = renderer.domElement.getBoundingClientRect();
-      mouseVec.x = ((e.clientX - rect.left) / rect.width) * 2 - 1; mouseVec.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-      raycaster.setFromCamera(mouseVec, camera);
-      const hits = raycaster.intersectObjects(muscleMeshes);
-      if (hits.length > 0 && hits[0].object.userData.muscle) selectMuscle(hits[0].object.userData.muscle);
-    }
+    function highlightSelected3DMuscle(muscle) { clickImpact = 1.0; shockProgress = 0.0; updateMuscleHUD(muscle, false); }
     function set3DAnim(mode) {
       currentAnim = mode;
       document.querySelectorAll('.anim-btn').forEach(btn => { btn.className = btn.dataset.anim === mode ? 'anim-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-toska text-white' : 'anim-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold surface-inner'; });
     }
-    function toggleAutoRotate() { autoRotate = !autoRotate; targetRotY = null; document.getElementById('rotate-btn').textContent = `Auto-Rotate: ${autoRotate ? 'ON' : 'OFF'}`; }
+    function toggleAutoRotate() { autoRotate = !autoRotate; targetRotY = null; document.getElementById('rotate-btn').textContent = `Rotate: ${autoRotate ? 'ON' : 'OFF'}`; }
     function resizeThree() {
-      const c = document.getElementById('three-container'); if (!c || c.clientWidth === 0) return;
-      camera.aspect = c.clientWidth / c.clientHeight; camera.updateProjectionMatrix(); renderer.setSize(c.clientWidth, c.clientHeight);
+      const c = document.getElementById('three-container'); if (!c || c.clientWidth === 0 || c.clientHeight === 0) return;
+      const aspect = c.clientWidth / c.clientHeight;
+      camera.aspect = aspect; camera.fov = aspect < 0.85 ? 46 : 42;
+      const nextDefaultZ = aspect < 0.85 ? 5.85 : 5.0;
+      if (Math.abs(camera.position.z - defaultCamZ) < 0.2) camera.position.z = nextDefaultZ;
+      defaultCamZ = nextDefaultZ; camera.updateProjectionMatrix(); renderer.setSize(c.clientWidth, c.clientHeight);
     }
     function animate3D() {
       requestAnimationFrame(animate3D);
-      const delta = clock.getDelta(); elapsedTime += delta;
-      if (autoRotate && !isDragging) stageRoot.rotation.y += 0.005;
+      const rawDelta = clock.getDelta(), dt = Math.min(rawDelta, 0.05); elapsedTime += dt;
+      if (autoRotate && !isDragging && activePointers.size === 0) stageRoot.rotation.y += 0.005;
       else if (targetRotY !== null) { stageRoot.rotation.y += (targetRotY - stageRoot.rotation.y) * 0.1; if (Math.abs(targetRotY - stageRoot.rotation.y) < 0.005) targetRotY = null; }
       if (holoRing) holoRing.scale.setScalar(1 + Math.sin(elapsedTime * 2.5) * 0.025);
-      if (glbMixer && renderMode === 'glb') glbMixer.update(delta);
+      if (shockRing && shockProgress < 1) { shockProgress = Math.min(1, shockProgress + dt * 2.2); const eo = 1 - Math.pow(1 - shockProgress, 3); shockRing.scale.setScalar(0.65 + eo * 1.25); shockRing.material.opacity = (1 - shockProgress) * 0.85; }
+      else if (shockRing) shockRing.material.opacity = 0;
+      if (glbMixer && renderMode === 'glb') glbMixer.update(rawDelta);
 
       if (renderMode === 'procedural') {
-        const t = elapsedTime;
+        const t = elapsedTime, smooth = 1 - Math.exp(-12 * dt);
+        if (clickImpact > 0) clickImpact = Math.max(0, clickImpact - dt * 3.0);
+        const pulseWave = 0.52 + Math.sin(t * 5.2) * 0.24, bounceBoost = Math.sin(clickImpact * Math.PI) * 0.11;
+        muscleMeshes.forEach(mesh => {
+          const mTag = mesh.userData.muscle, isSel = mTag === selectedMuscle, isHov = mTag === hoveredMuscle;
+          const base = mesh.userData.baseScale || { x: 1, y: 1, z: 1 };
+          let targetScale = 1.0, targetIntensity = 0.0, targetColor = EMISSIVE_OFF;
+          if (isSel) { targetScale = 1.05 + bounceBoost + (isHov ? 0.03 : 0); targetIntensity = pulseWave + clickImpact * 0.55; targetColor = EMISSIVE_SELECTED; }
+          else if (isHov) { targetScale = 1.075; targetIntensity = 0.45; targetColor = EMISSIVE_HOVER; }
+          mesh.scale.x += (base.x * targetScale - mesh.scale.x) * smooth;
+          mesh.scale.y += (base.y * targetScale - mesh.scale.y) * smooth;
+          mesh.scale.z += (base.z * targetScale - mesh.scale.z) * smooth;
+          mesh.material.emissive.lerp(targetColor, smooth);
+          mesh.material.emissiveIntensity += (targetIntensity - mesh.material.emissiveIntensity) * smooth;
+        });
+
         joints.hips.position.y = 0.65; joints.hips.rotation.x = 0;
         ['left', 'right'].forEach(s => { joints[`shoulder_${s}`].rotation.set(0, 0, s === 'left' ? -0.12 : 0.12); joints[`elbow_${s}`].rotation.set(0, 0, 0); joints[`hip_${s}`].rotation.set(0, 0, 0); joints[`knee_${s}`].rotation.set(0, 0, 0); });
         if (currentAnim === 'idle') joints.hips.position.y = 0.65 + Math.sin(t * 2.2) * 0.022;
@@ -1281,8 +1343,36 @@
     }
     function resetTimer() { clearInterval(timerInterval); timerRunning = false; document.getElementById('timer-start-btn').textContent = 'Mulai'; remainSec = totalSec; renderTimer(); updateFloatingTimer(); }
     function renderTimer() { const txt = `${String(Math.floor(remainSec / 60)).padStart(2, '0')}:${String(remainSec % 60).padStart(2, '0')}`; document.getElementById('timer-display').textContent = txt; document.getElementById('timer-ring').style.strokeDashoffset = 326.72 * (1 - remainSec / Math.max(1, totalSec)); }
+    function toggleChat(open) {
+    if (open && tourActive) stopGuidedTour(false);
+    chatOpen = open;
+    const win = document.getElementById('chat-window');
+    const fab = document.getElementById('chat-fab');
+    win.classList.toggle('hidden', !open);
+    win.classList.toggle('flex', open);
+    fab.classList.toggle('hidden', open);
+    clearInterval(chatPollTimer);
+    if (open) {
+      renderChatMessages([]);
+      fetchChatHistory();
+      chatPollTimer = setInterval(fetchChatHistory, 6000);
+    }
+  }
+
+    function renderChatMessages(msgs) {
+      const box = document.getElementById('chat-messages');
+      if (!box) return;
+      const welcome = `<div class="p-3 rounded-2xl bg-white dark:bg-[#102A38] border border-toska/25 max-w-[88%] shadow-sm"><p class="text-[10px] font-bold text-teal-600 dark:text-toskaBright mb-0.5">KINETIX AI Coach</p><p class="leading-relaxed">Halo! Tanya saya soal otot yang siap dilatih, target kalori, voucher minuman kalsium, atau pilih tab <b>Live CS</b>.</p></div>`;
+      box.innerHTML = welcome + (msgs || []).map(m => {
+        const isUser = m.sender_role === 'user';
+        const isDev = m.sender_role === 'developer';
+        const label = isDev ? 'Customer Service' : 'KINETIX AI Coach';
+        const timeTxt = String(m.created_at || '').slice(11);
+        return `<div class="flex ${isUser ? 'justify-end' : 'justify-start'}"><div class="max-w-[85%] p-3 rounded-2xl shadow-sm ${isUser ? 'btn-gradient text-white' : (isDev ? 'bg-sky-500/20 border border-sky-400/40 text-slate-900 dark:text-white' : 'bg-white dark:bg-[#102A38] border border-toska/25 text-slate-800 dark:text-slate-100')}">${isUser ? '' : `<p class="text-[10px] font-bold ${isDev ? 'text-sky-600 dark:text-sky-300' : 'text-teal-600 dark:text-toskaBright'} mb-0.5">${label}</p>`}<p class="whitespace-pre-line leading-relaxed">${esc(m.message)}</p><p class="text-[9px] opacity-70 mt-1 text-right">${esc(timeTxt)}</p></div></div>`;
+      }).join('');
+      box.scrollTop = box.scrollHeight;
+    }
   </script>
-    <script src="/static/js/kinetix_pro.js"></script>
-</body>
+  <script src="/static/js/kinetix_pro.js"></script>
 </body>
 </html>
